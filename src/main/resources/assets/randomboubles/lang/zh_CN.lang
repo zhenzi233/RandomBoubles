@@ -1,6 +1,11 @@
 item.ring.0.name=矿工指环
 item.ring.0.desc=给予急迫效果
 
+item.infinityRing.name=无限戒指
+item.infinityRing.desc=取之不尽的魔力，给朋友们爽一爽
+item.infinityRing.effect.nightvision=佩戴时获得夜视
+item.infinityRing.effect.saturation=持续补满饥饿值与饱和度
+
 item.aerRing.0.name=风之法师戒指
 item.aerRing.0.discount=3
 item.aerRing.1.name=风之贤者戒指

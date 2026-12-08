@@ -3,6 +3,7 @@ package com.gtnewhorizon.randomboubles;
 import net.minecraft.item.Item;
 
 import com.gtnewhorizon.randomboubles.items.ItemBaubleRing;
+import com.gtnewhorizon.randomboubles.items.ItemInfinityRing;
 import com.gtnewhorizon.randomboubles.items.rings.ItemAerRing;
 import com.gtnewhorizon.randomboubles.items.rings.ItemAquaRing;
 import com.gtnewhorizon.randomboubles.items.rings.ItemCombinationRings;
@@ -24,12 +25,16 @@ public class BaubleItems {
     public static Item ordoRing;
     public static Item perditioRing;
     public static Item combinationRing;
+    public static Item infinityRing;
 
     public static final String THAUMCRAFT = "Thaumcraft";
 
     public static void init() {
         ring = new ItemBaubleRing();
         GameRegistry.registerItem(ring, "ring", RandomBoubles.MODID);
+        // 无限戒指：只依赖 Baubles，不挂神秘时代，所以无条件注册
+        infinityRing = new ItemInfinityRing();
+        GameRegistry.registerItem(infinityRing, "infinityRing", RandomBoubles.MODID);
         if (Loader.isModLoaded(THAUMCRAFT)) {
             aerRing = new ItemAerRing();
             GameRegistry.registerItem(aerRing, "aerRing", RandomBoubles.MODID);

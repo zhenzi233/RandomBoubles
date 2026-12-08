@@ -1,6 +1,11 @@
 item.ring.0.name=Miner's Ring
 item.ring.0.desc=Gives Haste
 
+item.infinityRing.name=Infinity Ring
+item.infinityRing.desc=An endless supply of power, for having fun with friends
+item.infinityRing.effect.nightvision=Grants Night Vision while worn
+item.infinityRing.effect.saturation=Keeps hunger and saturation topped up
+
 item.aerRing.0.name=Magician's Ring of Aer
 item.aerRing.0.discount=3
 item.aerRing.1.name=Archmage's Ring of Aer
