@@ -5,6 +5,7 @@ item.infinityRing.name=Infinity Ring
 item.infinityRing.desc=An endless supply of power, for having fun with friends
 item.infinityRing.effect.nightvision=Grants Night Vision while worn
 item.infinityRing.effect.saturation=Keeps hunger and saturation topped up
+item.infinityRing.effect.laststand=Below 2.5 hearts with no hostile mob within 16 blocks: heals you fully
 
 item.aerRing.0.name=Magician's Ring of Aer
 item.aerRing.0.discount=3

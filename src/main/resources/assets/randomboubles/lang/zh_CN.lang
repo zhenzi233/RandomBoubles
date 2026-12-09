@@ -5,6 +5,7 @@ item.infinityRing.name=无限戒指
 item.infinityRing.desc=取之不尽的魔力，给朋友们爽一爽
 item.infinityRing.effect.nightvision=佩戴时获得夜视
 item.infinityRing.effect.saturation=持续补满饥饿值与饱和度
+item.infinityRing.effect.laststand=血量低于 2.5 颗心且 16 格内没有怪物时，回满生命
 
 item.aerRing.0.name=风之法师戒指
 item.aerRing.0.discount=3
