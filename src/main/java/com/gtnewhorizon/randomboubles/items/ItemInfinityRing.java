@@ -32,10 +32,15 @@ import cpw.mods.fml.relauncher.SideOnly;
  */
 public class ItemInfinityRing extends BaubleItemBase {
 
-    /** 夜视的持续时间，短一点，摘下来之后很快会自己消失。 */
-    private static final int EFFECT_DURATION = 120;
-    /** 剩余时间低于这个值就续杯，避免夜视一闪一闪。 */
-    private static final int REFRESH_THRESHOLD = 20;
+    /**
+     * 夜视维持的时长（240 tick = 12 秒）。
+     * 原版 EntityRenderer.getNightVisionBrightness() 是：剩余时间 > 200 tick 时亮度恒为 1.0，
+     * <= 200 tick 时变成 0.7±0.3 的高频明暗闪烁。所以不能"刚好 10 秒"（200 tick 正好在临界线上会闪），
+     * 这里保持在 11 秒以上，亮度就是恒定的。
+     */
+    private static final int EFFECT_DURATION = 240;
+    /** 剩余时间低于这个值就续满。必须 > 200，否则会掉进上面那个闪烁区间。 */
+    private static final int REFRESH_THRESHOLD = 220;
     /** 周期性检查的间隔，单位 tick（100 tick = 5 秒）：补饱食和低血量自救都走这个节奏。 */
     private static final int PERIODIC_INTERVAL = 100;
     /** 血量低于这个值才尝试自救（5 点 = 2.5 颗心）。 */
@@ -112,6 +117,7 @@ public class ItemInfinityRing extends BaubleItemBase {
     private static void refresh(EntityLivingBase player, Potion potion) {
         PotionEffect current = player.getActivePotionEffect(potion);
         if (current == null || current.getDuration() < REFRESH_THRESHOLD) {
+            // combine() 取较大时长，所以这里只会把剩余时间拉回 EFFECT_DURATION，不会缩短玩家自己的长时药水
             player.addPotionEffect(new PotionEffect(potion.id, EFFECT_DURATION, 0, true));
         }
     }
@@ -128,7 +134,7 @@ public class ItemInfinityRing extends BaubleItemBase {
         // 只清掉我们自己刷上去的短时夜视，别抢玩家自己喝药水拿到的长时效果
         if (!player.worldObj.isRemote) {
             PotionEffect current = player.getActivePotionEffect(Potion.nightVision);
-            if (current != null && current.getDuration() <= EFFECT_DURATION + REFRESH_THRESHOLD) {
+            if (current != null && current.getDuration() <= EFFECT_DURATION + 40) {
                 player.removePotionEffect(Potion.nightVision.id);
             }
         }
